@@ -16,6 +16,5 @@ The extension has not been packaged yet, so to install it:
 
 - The extension has not been registered nor packaged
 - There is not image in the extension list
-- The extension popup is really ugly
-- There is no error handling
-- Code is ugly but works well
+- It works on the new Github PR page (`/pull/<number>/changes`), files not yet loaded by Github are loaded automatically before the action
+- It relies on the Github "Viewed" button (`data-telemetry-action="pull_requests.diff.toggle_viewed"`), so a next Github frontend update can break it again
