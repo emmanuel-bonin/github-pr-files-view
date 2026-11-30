@@ -1,43 +1,156 @@
-<html>
-  <body>
-    <script src="func.js"></script>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>PR Files Viewed</title>
     <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #ffffff;
+        --fg: #1f2328;
+        --muted: #59636e;
+        --border: #d1d9e0;
+        --btn-bg: #f6f8fa;
+        --btn-hover: #eff2f5;
+        --primary: #1f883d;
+        --primary-hover: #1c8139;
+        --focus: #0969da;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1117;
+          --fg: #f0f6fc;
+          --muted: #9198a1;
+          --border: #3d444d;
+          --btn-bg: #212830;
+          --btn-hover: #262c36;
+          --primary: #238636;
+          --primary-hover: #29903b;
+          --focus: #1f6feb;
+        }
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
       body {
-        background-color: black;
-        color: white;
-        font-family: 'Courier New', Courier, monospace;
-        font-weight: bold;
+        width: 280px;
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font: 14px/1.5 -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
       }
 
-      #tooltip {
-        width: 15rem;
-        font-size: large;
+      header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--border);
+        font-weight: 600;
       }
 
-      .btn {
-        margin: .3rem;
-        width: 10rem;
-        height: 2rem;
-        border-radius: 1rem;
+      svg {
+        flex: none;
+        fill: currentColor;
       }
 
-      #view-all {
-        background-color: rgb(28, 130, 28);
+      main {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 16px;
       }
 
-      #unview-all {
-        background-color: rgb(147, 13, 13);
+      button {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        height: 32px;
+        padding: 0 12px;
+        font: inherit;
+        font-weight: 500;
+        color: var(--fg);
+        background: var(--btn-bg);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background-color 80ms;
       }
 
-      #switch-all {
-        background-color: rgb(94, 94, 217);
+      button:hover:not(:disabled) {
+        background: var(--btn-hover);
+      }
+
+      button:focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+      }
+
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+
+      button.primary {
+        color: #ffffff;
+        background: var(--primary);
+        border-color: rgba(31, 35, 40, 0.15);
+      }
+
+      button.primary:hover:not(:disabled) {
+        background: var(--primary-hover);
+      }
+
+      #status {
+        min-height: 18px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      #hint {
+        margin: 0;
+        padding: 16px;
+        color: var(--muted);
       }
     </style>
-    <p id="tooltip">Working on a github pull request</a></p>
-    <div id="container" hidden>
-      <button class="btn" id="view-all">View all files</button>
-      <button class="btn" id="unview-all">Unview all files</button>
-      <button class="btn" id="switch-all">Switch all views</button>
-    </div>
+  </head>
+  <body>
+    <header>
+      <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" />
+      </svg>
+      PR Files Viewed
+    </header>
+
+    <p id="hint">Open the <strong>Files changed</strong> tab of a pull request to use this extension.</p>
+
+    <main id="actions" hidden>
+      <button class="primary" data-action="view">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z" />
+        </svg>
+        Mark all as viewed
+      </button>
+      <button data-action="unview">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="8" cy="8" r="5.25" fill="none" stroke="currentColor" stroke-width="1.5" />
+        </svg>
+        Mark all as not viewed
+      </button>
+      <button data-action="toggle">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M5.22 14.78a.75.75 0 0 0 1.06-1.06L4.56 12h8.69a.75.75 0 0 0 0-1.5H4.56l1.72-1.72a.75.75 0 0 0-1.06-1.06l-3 3a.75.75 0 0 0 0 1.06l3 3Zm5.56-6.5a.75.75 0 1 1-1.06-1.06l1.72-1.72H2.75a.75.75 0 0 1 0-1.5h8.69L9.72 2.28a.75.75 0 0 1 1.06-1.06l3 3a.75.75 0 0 1 0 1.06l-3 3Z" />
+        </svg>
+        Toggle all
+      </button>
+      <p id="status" aria-live="polite"></p>
+    </main>
+
+    <script src="func.js"></script>
   </body>
 </html>
